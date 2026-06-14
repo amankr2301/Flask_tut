@@ -7,8 +7,10 @@ EXPOSE 5000
 # 3. Workbench: Creates a folder named /app inside the container and moves inside it
 WORKDIR /app
 
+COPY requirements.txt .
+
 # 4. Build Step: Installs Flask directly inside the container's isolated Python environment
-RUN pip install flask 
+RUN pip install flask -r requirements.txt
 
 # 5. File Copier: Copies all files from your current local directory into the container's /app folder
 COPY . .  

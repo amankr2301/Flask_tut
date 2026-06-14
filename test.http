@@ -1,19 +1,14 @@
+# ==================== BASE ENVIRONMENT ====================
+@baseUrl = http://127.0.0.1:5000
+
+
+# ==================== STORE ENDPOINTS ====================
+
 ### Get all stores
-GET http://127.0.0.1:5000/store
-
-### Add items to store1
-POST http://127.0.0.1:5000/store/store1/additems
-Content-Type: application/json
-
-{
-    "items": {
-        "name": "table",
-        "price": 12000
-    }
-}
+GET {{baseUrl}}/store
 
 ### Create a new store
-POST http://127.0.0.1:5000/store
+POST {{baseUrl}}/store
 Content-Type: application/json
 
 {
@@ -21,7 +16,35 @@ Content-Type: application/json
 }
 
 ### get information of a particular store 
-GET http://127.0.0.1:5000/store/store1
+GET {{baseUrl}}/store/b6d28f787c384069bad62e9d9b6d9a75
 
-### get items in a store 
-GET http://127.0.0.1:5000/store/store1/items
+
+# ==================== ITEM ENDPOINTS ====================
+
+### Get all items 
+GET {{baseUrl}}/item
+  
+### Add items to store
+POST {{baseUrl}}/item
+Content-Type: application/json
+
+{
+    "store_id": "3029f845e81d49f0a92a8ecb7ea16fb2",
+    "name": "table",
+    "price": 12000
+}
+
+### get item 
+GET {{baseUrl}}/item/a6194b7b982d46e4a41dc1699cb53523
+
+### Delete an item 
+DELETE {{baseUrl}}/item/a6194b7b982d46e4a41dc1699cb53523
+
+### update an item 
+PUT {{baseUrl}}/item/a6194b7b982d46e4a41dc1699cb53523
+Content-Type: application/json
+
+{
+    "name": "item_name_changed", 
+    "price" : 1500
+}
