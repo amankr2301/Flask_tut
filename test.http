@@ -16,7 +16,7 @@ Content-Type: application/json
 }
 
 ### get information of a particular store 
-GET {{baseUrl}}/store/b6d28f787c384069bad62e9d9b6d9a75
+GET {{baseUrl}}/store/00d0314f2ebb4647a5d54f43b8528901
 
 
 # ==================== ITEM ENDPOINTS ====================
@@ -29,19 +29,19 @@ POST {{baseUrl}}/item
 Content-Type: application/json
 
 {
-    "store_id": "3029f845e81d49f0a92a8ecb7ea16fb2",
+    "store_id": "00d0314f2ebb4647a5d54f43b8528901",
     "name": "table",
     "price": 12000
 }
 
 ### get item 
-GET {{baseUrl}}/item/a6194b7b982d46e4a41dc1699cb53523
+GET {{baseUrl}}/item/bf57e4d494f2489ab0a8126eceb095f1
 
 ### Delete an item 
-DELETE {{baseUrl}}/item/a6194b7b982d46e4a41dc1699cb53523
+DELETE {{baseUrl}}/item/bf57e4d494f2489ab0a8126eceb095f1
 
 ### update an item 
-PUT {{baseUrl}}/item/a6194b7b982d46e4a41dc1699cb53523
+PUT {{baseUrl}}/item/bf57e4d494f2489ab0a8126eceb095f1
 Content-Type: application/json
 
 {
