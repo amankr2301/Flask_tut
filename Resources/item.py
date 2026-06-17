@@ -1,61 +1,80 @@
 import uuid 
 from flask import Flask , request 
 from flask.views import MethodView
+from models import ItemModel
+from sqlalchemy.exc import SQLAlchemyError
+from db import db 
 from flask_smorest import abort , Blueprint
-from schemas import ItemSchema , ItemUpdateSchema
-from db import items , stores
+from schemas import ItemSchema, ItemUpdateSchema
+
 
 blp = Blueprint("Items" , __name__ , description = "Operations on Items")
 
 
 @blp.route("/item")
-class ItemList(MethodView):
+
+class ItemList(MethodView):  # MethodView allows us to group all HTTP operations (GET, POST, etc.)
+    @blp.response(200 , ItemSchema(many=True))
     def get(self):
-        return {"Items" : list(items.values())}
+        return ItemModel.query.all()
     
     @blp.arguments(ItemSchema)
+    @blp.response(201 , ItemSchema)
     def post(self , item_data):
-        ##item_data = request.get_json()  this is not needed as the second parameter in the func item_data the json that user sends is passed through itemschema then validated then it gives the method an argument (here item_data can be called by any name)
+        ##item_data = request.get_json()  this is not needed as the first parameter (always the first parameter you can name whatever you want) in the func item_data the json that user sends is passed through itemschema then validated then it gives the method an argument (here item_data can be called by any name)
 
-        for item in items.values():
-            if (item_data["name"] == item["name"] and item["store_id"] == item_data["store_id"]):
-                abort(400, message="Item already exists.")
+        new_item = ItemModel(**item_data)  ## passing the data we got through json to the ItemModel
 
-        if item_data["store_id"] not in stores:
-            abort(404, message="Store not found") 
+        try:
+            db.session.add(new_item)
+            db.session.commit()
 
-        item_id = uuid.uuid4().hex
-        new_item = {**item_data , "id":item_id} 
-        items[item_id] = new_item 
-        return new_item , 201 
+        except SQLAlchemyError:
+            abort(500 , message = "An error occured while inserting the data into db")
+
+
+        return new_item  
 
 @blp.route("/item/<string:item_id>")
 class Item(MethodView):
+    @blp.response(200 , ItemSchema)
     def get(self , item_id):
         try:
-            return items[item_id]
+            item = ItemModel.query.get_or_404(item_id)
+            return item ; 
         except KeyError:
             abort(404, message="Item not found")
 
     def delete(self , item_id):
-        try:
-            del items[item_id]
-            return {"message": "Item deleted successfully"} , 200
-        except KeyError:
-            abort (404 , message = "Item not found")
+       item = ItemModel.query.get(item_id)
+
+       db.session.delete(item)
+       db.session.commit()
+
+       return {"message" : "Item deleted successfully"}
+
     @blp.arguments(ItemUpdateSchema)
+    @blp.response(200 , ItemSchema)
     def put(self ,item_body,  item_id):
 
         ##item_body = request.get_json()
-        target_item = items[item_id]
+        
+        item = ItemModel.query.get(item_id)
 
-        if item_id not in items:
-            abort(404, message="Item not found")
-         
-        if "name" in item_body:
-            target_item["name"] = item_body["name"]
-        if "price" in item_body:
-            target_item["price"] = item_body["price"]
+        if item:
+           item.price = item_body["price"]
+           item.name = item_body["name"]
 
-        return {"message" : "Item updated successfully"}
+        else:
+           item = ItemModel(id = item_id , **item_body)   
+
+        db.session.add(item)
+        db.session.commit()
+
+        return item     
+
+
+        
+
+        
 

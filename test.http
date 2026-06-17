@@ -16,7 +16,7 @@ Content-Type: application/json
 }
 
 ### get information of a particular store 
-GET {{baseUrl}}/store/00d0314f2ebb4647a5d54f43b8528901
+GET {{baseUrl}}/store/1
 
 
 # ==================== ITEM ENDPOINTS ====================
@@ -29,7 +29,7 @@ POST {{baseUrl}}/item
 Content-Type: application/json
 
 {
-    "store_id": "00d0314f2ebb4647a5d54f43b8528901",
+    "store_id": 1,
     "name": "table",
     "price": 12000
 }
@@ -41,7 +41,7 @@ GET {{baseUrl}}/item/bf57e4d494f2489ab0a8126eceb095f1
 DELETE {{baseUrl}}/item/bf57e4d494f2489ab0a8126eceb095f1
 
 ### update an item 
-PUT {{baseUrl}}/item/bf57e4d494f2489ab0a8126eceb095f1
+PUT {{baseUrl}}/item/1
 Content-Type: application/json
 
 {
