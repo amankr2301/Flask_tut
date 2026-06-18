@@ -1,6 +1,7 @@
 from models.item import ItemModel
 from models.store import StoreModel
 from models.tags import TagModel
+from models.item_tags import ItemTags
 
 
 ##Its primary purpose is to simplify your import paths. Instead of your code being littered with long, confusing paths like:
