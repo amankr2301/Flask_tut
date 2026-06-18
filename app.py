@@ -1,12 +1,16 @@
+import secrets 
 import os
 from flask import Flask
 from flask_smorest import Api
+from flask_jwt_extended import JWTManager 
+
 
 from db import db 
 import models 
 from Resources.item import blp as Itemblueprint
 from Resources.store import blp as Storeblueprint
 from Resources.tags import blp as TagBlueprint
+
 
 
 def create_app(db_uri = None):
@@ -44,6 +48,9 @@ def create_app(db_uri = None):
     db.init_app(app) 
 
     api = Api(app)
+
+    app.config["JWT_SECRET_KEY"] = "92775960466016782948921850751269361966"
+    jwt = JWTManager(app) ## creating an instance of the jwt manager  
 
     with app.app_context():
         db.create_all() # This creates the tables!
