@@ -3,4 +3,5 @@ flask-smorest
 python-dotenv 
 sqlalchemy 
 flask-sqlalchemy
-flask-jwt-extended
+flask-jwt-extended 
+passlib

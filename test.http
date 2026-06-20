@@ -27,18 +27,19 @@ GET {{baseUrl}}/item
 ### Add items to store
 POST {{baseUrl}}/item
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc4MTk1MjQyMCwianRpIjoiMWNmMzQyYzUtZmY2NS00YzNmLWI2YjEtN2Y3YjE5NWRjNjVkIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3ODE5NTI0MjAsImNzcmYiOiI0YzYxYmU3NS1kMTM4LTQ2ZmYtYWI5OC04MTAyZDFkNzJiY2YiLCJleHAiOjE3ODE5NTMzMjAsImlzX2FkbWluIjpmYWxzZX0.rJVJYUz4WJ8wA8QAqanCBJx4pSk1BaOvYi0uB33SbTQ
 
 {
     "store_id": 1,
-    "name": "table",
+    "name": "pixel_9",
     "price": 12000
 }
 
 ### get item 
-GET {{baseUrl}}/item/bf57e4d494f2489ab0a8126eceb095f1
+GET {{baseUrl}}/item/4
 
 ### Delete an item 
-DELETE {{baseUrl}}/item/bf57e4d494f2489ab0a8126eceb095f1
+DELETE {{baseUrl}}/item/3
 
 ### update an item 
 PUT {{baseUrl}}/item/1
@@ -47,4 +48,36 @@ Content-Type: application/json
 {
     "name": "item_name_changed", 
     "price" : 1500
+}
+
+
+# ==================== Users ENDPOINTS ====================
+
+###Registring user 
+POST {baseUrl}}/register
+Content-Type: application/json
+
+{
+    "username" : "pawan" , 
+    "password" : "12345"
+}
+
+###Logging in a user 
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+    "username" : "aman", 
+    "password" : "1234"
+}
+
+
+###Logging out a user 
+post {{baseUrl}}/logout
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc4MTk1MjQyMCwianRpIjoiMWNmMzQyYzUtZmY2NS00YzNmLWI2YjEtN2Y3YjE5NWRjNjVkIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3ODE5NTI0MjAsImNzcmYiOiI0YzYxYmU3NS1kMTM4LTQ2ZmYtYWI5OC04MTAyZDFkNzJiY2YiLCJleHAiOjE3ODE5NTMzMjAsImlzX2FkbWluIjpmYWxzZX0.rJVJYUz4WJ8wA8QAqanCBJx4pSk1BaOvYi0uB33SbTQ
+
+{
+    "username" : "aman" , 
+    "password" : "1234"
 }

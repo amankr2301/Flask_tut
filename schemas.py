@@ -37,9 +37,18 @@ class TagSchema(PlainTagSchema):
     store = fields.Nested(PlainStoreSchema(), dump_only=True)
 
 class TagAndItemSchema(Schema):
-    message = fields.str()
+    message = fields.Str()
     item = fields.Nested(ItemSchema)
     tag = fields.Nested(TagSchema)
+
+
+class UserSchema(Schema):
+    id = fields.Int(dump_only = True)   ## dump only true because we are just returning this never going to accept as its taken care by db (everywhere in the schema its true)
+    username = fields.Str(required = True)
+    password = fields.Str(required = True , load_only=True)
+
+    
+
 
 
 

@@ -1,4 +1,3 @@
-import uuid 
 from flask import Flask , request 
 from flask.views import MethodView
 from models import ItemModel
@@ -6,6 +5,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from db import db 
 from flask_smorest import abort , Blueprint
 from schemas import ItemSchema, ItemUpdateSchema
+from flask_jwt_extended import jwt_required , get_jwt
 
 
 blp = Blueprint("Items" , __name__ , description = "Operations on Items")
@@ -18,6 +18,7 @@ class ItemList(MethodView):  # MethodView allows us to group all HTTP operations
     def get(self):
         return ItemModel.query.all()
     
+    @jwt_required()
     @blp.arguments(ItemSchema)
     @blp.response(201 , ItemSchema)
     def post(self , item_data):
@@ -35,7 +36,7 @@ class ItemList(MethodView):  # MethodView allows us to group all HTTP operations
 
         return new_item  
 
-@blp.route("/item/<string:item_id>")
+@blp.route("/item/<int:item_id>")
 class Item(MethodView):
     @blp.response(200 , ItemSchema)
     def get(self , item_id):
@@ -44,8 +45,12 @@ class Item(MethodView):
             return item ; 
         except KeyError:
             abort(404, message="Item not found")
-
+    @jwt_required()
     def delete(self , item_id):
+       jwt = get_jwt()
+       if not jwt.get("is_admin"):
+           abort(400 , message = "admin privilage required")
+           
        item = ItemModel.query.get(item_id)
 
        db.session.delete(item)

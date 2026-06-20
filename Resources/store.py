@@ -14,7 +14,7 @@ blp = Blueprint("stores" , __name__ , description = "Operations on stores")
 
 ## now using flask-methodview we can create a class whose methods route to specific endpoints 
 
-@blp.route("/store/<string:store_id>")  ## This conncets flask-smorest to flask method view so when we give a get request it runs the get method and when delete the delete method 
+@blp.route("/store/<int:store_id>")  ## This conncets flask-smorest to flask method view so when we give a get request it runs the get method and when delete the delete method 
 class Store(MethodView):
     @blp.response(200 , StoreSchema)
     def get(self , store_id):
