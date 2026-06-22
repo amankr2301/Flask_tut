@@ -6,7 +6,7 @@
 
     // Gives your Codespace Docker powers
     "features": {
-        "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+        "ghcr.io/devcontainers/features/docker-in-docker:3": {}
     },
 
     // This new block forces Codespaces to auto-install your extensions every single time!
